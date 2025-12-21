@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  InstantMessaging-admin:
+    image: registry.xxxx.net:9191/project-name/chat:latest
+    container_name: InstantMessaging-admin
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./admin.yaml:/app/admin.yaml
+      - ./logs/admin:/app/logs/admin
+    command: ["/app/InstantMessaging", "admin", "-c", "/app/admin.yaml"]
