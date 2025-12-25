@@ -14,16 +14,6 @@ type TabUserResp struct {
 
 	Email string `json:"email" form:"email"` // 邮箱
 
-	Phone string `json:"phone" form:"phone"` // 电话
-
-	DeviceFingerprint string `json:"deviceFingerprint" form:"deviceFingerprint"` // 设备MD5指纹
-
-	LoginTime time.Time `form:"loginTime"` // 登录时间
-
-	HeartTime time.Time `json:"heartTime" form:"heartTime"` // 心跳时间
-
-	LogoutTime time.Time `json:"logoutTime" form:"logoutTime"` // 登出时间
-
 	CreatedAt time.Time `json:"createdAt" form:"createdAt"` // 创建时间
 
 	UpdatedAt time.Time `json:"updatedAt" form:"updatedAt"` // 更新时间

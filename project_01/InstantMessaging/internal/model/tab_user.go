@@ -13,17 +13,7 @@ type TabUser struct {
 
 	Password string `gorm:"column:password;type:varchar(255);not null;comment:密码（加密存储）" json:"password" form:"password"` // 密码（加密存储）
 
-	Email string `gorm:"column:email;type:varchar(64);comment:邮箱" json:"email" form:"email"` // 邮箱
-
-	Phone string `gorm:"column:phone;type:varchar(32);comment:电话" json:"phone" form:"phone"` // 电话
-
-	DeviceFingerprint string `gorm:"column:device_fingerprint;type:varchar(255);comment:设备MD5指纹" json:"deviceFingerprint" form:"deviceFingerprint"` // 设备MD5指纹
-
-	LoginTime time.Time `gorm:"column:login_time;type:datetime;;comment:创建时间" json:"loginTime" form:"loginTime"` // 登录时间
-
-	HeartTime time.Time `gorm:"column:heart_time;type:datetime;;comment:创建时间" json:"heartTime" form:"heartTime"` // 心跳时间
-
-	LogoutTime time.Time `gorm:"column:logout_time;type:datetime;;comment:创建时间" json:"logoutTime" form:"logoutTime"` // 登出时间
+	Email string `gorm:"column:email;type:varchar(100);comment:邮箱" json:"email" form:"email"` // 邮箱
 
 	CreatedAt time.Time `gorm:"column:created_at;type:datetime;default:CURRENT_TIMESTAMP;autoUpdateTime;comment:创建时间" json:"createdAt" form:"createdAt"` // 创建时间
 
@@ -46,6 +36,7 @@ func (tu *TabUser) CreateTable(tx *gorm.DB) error {
 	return nil
 }
 
+// 可用钩子函数包括：BeforeCreate / AfterCreate、BeforeUpdate / AfterUpdate、BeforeDelete / AfterDelete
 // BeforeCreate 在插入数据之前执行的操作
 func (tu *TabUser) BeforeCreate(tx *gorm.DB) (err error) {
 	if err = tu.CreateTable(tx); err != nil {

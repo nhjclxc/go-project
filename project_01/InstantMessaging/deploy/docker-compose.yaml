@@ -2,7 +2,7 @@ version: '3'
 
 services:
   InstantMessaging-admin:
-    image: registry.xxxx.net:9191/project-name/chat:latest
+    image: registry.xxxx.net:9191/projectname/instantmessaging:latest
     container_name: InstantMessaging-admin
     network_mode: host
     restart: unless-stopped

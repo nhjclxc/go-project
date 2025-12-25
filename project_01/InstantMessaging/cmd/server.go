@@ -58,12 +58,6 @@ var serverCmd = &cobra.Command{
 			}
 		}()
 
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			fmt.Println("服务2")
-		}()
-
 		// 4️⃣ 等待系统信号
 		go func() {
 			sig := <-sigCh

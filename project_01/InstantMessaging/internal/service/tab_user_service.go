@@ -5,7 +5,7 @@ import (
 	"InstantMessaging/internal/repository"
 	"InstantMessaging/internal/request"
 	"InstantMessaging/internal/response"
-	excelutils "InstantMessaging/internal/utils/excel_utils"
+	//excelutils "InstantMessaging/internal/utils/excel_utils"
 	"context"
 	"fmt"
 	"github.com/xuri/excelize/v2"
@@ -122,10 +122,11 @@ func (tus *TabUserService) ExportTabUser(ctx context.Context, tabUserReq request
 		resp := response.TabUserExport{}
 		_ = model.CopyAttribute(&resp, tabUser)
 	}
+	_ = rest
 
-	headerKeys := []string{"Id", "Username", "Password", "Email", "CreatedAt", "UpdatedAt"}
-	headerValues := []string{"用户ID", "用户名", "密码", "邮箱", "创建时间", "更新时间"}
+	//headerKeys := []string{"Id", "Username", "Password", "Email", "CreatedAt", "UpdatedAt"}
+	//headerValues := []string{"用户ID", "用户名", "密码", "邮箱", "创建时间", "更新时间"}
 
-	excelfile := excelutils.ExportExcel[*response.TabUserExport](rest, 0, 1, headerKeys, headerValues)
-	return excelfile, nil
+	//excelfile := excelutils.ExportExcel[*response.TabUserExport](rest, 0, 1, headerKeys, headerValues)
+	return nil, nil
 }
